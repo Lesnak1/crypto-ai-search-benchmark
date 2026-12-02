@@ -2,13 +2,16 @@
 
 Empirical open-data study by [ProofOfCite](https://proofofcite.com/) measuring how ChatGPT Search (`OAI-SearchBot` / `GPTBot`), Perplexity (`PerplexityBot` / `Perplexity-User`), Claude (`Claude-SearchBot` / `ClaudeBot`), and Google (`Googlebot` / Gemini) crawl, extract, and cite 11 live DeFi and Layer 1 protocols.
 
-Free live tools (browserless HTTP + edge WAF + `/llms.txt` DNS verification):
+Free live tools & engineering resources (SaaS, AI & Web3, zero signup):
 - [AI Crawler & Cloudflare WAF 403 Checker](https://proofofcite.com/tools/ai-crawler-checker)
-- [/llms.txt Validator & RPC DNS Checker](https://proofofcite.com/tools/llms-txt-validator)
-- [Interactive Benchmark & Methodology](https://proofofcite.com/benchmark)
+- [Free /llms.txt Validator & Checker (URL + Paste)](https://proofofcite.com/tools/llms-txt-validator)
+- [Interactive SaaS & Web3 Benchmark Explorer](https://proofofcite.com/benchmark)
 - [Cloudflare WAF Verified-Bot Playbook](https://proofofcite.com/guides/cloudflare-ai-crawlers)
+- [/llms.txt & SPA SSR Production Guide](https://proofofcite.com/guides/llms-txt-and-spa-ssr)
+- [Google Lighthouse Agentic Browsing 4/4 & /.well-known/ard.json Guide](https://proofofcite.com/guides/lighthouse-agentic-browsing-ard-json)
 - [2026 AI Crawler User-Agent Matrix (22 Bots)](https://proofofcite.com/research/ai-crawler-user-agents-2026)
 - [2026 Technical GEO & AEO Checklist (18 Checks)](https://proofofcite.com/research/crypto-aeo-geo-checklist-2026)
+- [ProofOfCite AI-Inflow (MIT Open-Source AI Referral SDK for Cloudflare Workers, Vercel, Next.js & Express)](https://github.com/Lesnak1/proofofcite-ai-inflow)
 
 ## Key Empirical Findings (11 Protocols)
 
@@ -34,6 +37,8 @@ Machine-readable files: [`data/benchmark-2026-11.json`](./data/benchmark-2026-11
 | Entropy | entropy.io | 47 / D | 0w (429w JS) | 7/16 | 0 raw HTML words + 3-host fragmentation across `entropy.io`, `pro.entropy.io`, `entropy.trade` (Nov 13 baseline). |
 | Loopscale | loopscale.com | 46 / D | 0w (WAF 403) | 14/16 | Site-wide Cloudflare HTTP 403 blocks 14/16 bots, 0 JSON-LD blocks, 0/5 Solana lending hits. |
 | Project X | prjx.com | 32 / F | 7w (964w JS) | 8/16 | JS-only frontend, targeted `PerplexityBot` HTTP 403, soft-200 HTML `/llms.txt`, 0/12 Perplexity Search hits. |
+
+> **Verified Post-Audit Drift Update (Nov 26, 2026):** `entropy.io` and `docs.entropy.io` subsequently cleared their Cloudflare WAF 403 blocks, reaching 8/8 AI crawlers returning HTTP 200 with native `text/markdown` docs.
 
 ## Copy-Paste Fix: Cloudflare Verified AI Search Bot Skip Rule
 
